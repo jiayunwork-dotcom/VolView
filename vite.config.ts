@@ -153,7 +153,13 @@ export default defineConfig({
         },
       },
     },
-    sourcemap: true,
+    // Maps are still emitted so the Sentry plugin can upload them, but the
+    // sourceMappingURL comment is not appended to our bundles. The post-build
+    // `scripts/strip-sourcemaps.mjs` then deletes the .map files before dist
+    // is shipped or packed and removes any directive text that survives inside
+    // a precompiled third-party blob worker (vtk.js' ComputeHistogram ships
+    // its mapped worker source as an inline string).
+    sourcemap: 'hidden',
   },
   define: {
     __VERSIONS__: {

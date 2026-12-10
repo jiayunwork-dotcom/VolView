@@ -42,6 +42,7 @@
         color="secondary"
         density="compact"
         hide-details
+        data-testid="error-reporting-switch"
       ></v-switch>
 
       <v-divider class="mt-2 mb-6"></v-divider>
